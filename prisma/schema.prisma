@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           Int    @id @default(autoincrement())
+  email        String @unique
+  name         String
+  passwordHash String
+}
+
+// Fotos armazenadas no banco, servidas por /api/images/[id]
+// Cada foto pode pertencer a um projeto (várias fotos por projeto)
+model ImageAsset {
+  id        Int      @id @default(autoincrement())
+  mime      String
+  data      Bytes
+  createdAt DateTime @default(now())
+  project   Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId Int?
+}
+
+// Portfólio — blocos que a equipe pode adicionar/remover
+model Project {
+  id        Int          @id @default(autoincrement())
+  title     String
+  local     String
+  tipo      String
+  area      String
+  prazo     String
+  desc      String
+  sortOrder Int          @default(0)
+  images    ImageAsset[]
+  createdAt DateTime     @default(now())
+}
+
+// Clientes que preencheram o formulário de contato
+model Lead {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String
+  company   String?
+  fair      String?
+  size      String?
+  format    String?
+  message   String?
+  createdAt DateTime @default(now())
+}
