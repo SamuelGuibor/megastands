@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SERVICES, type ServiceDef } from "@/lib/services";
+import GalleryLightbox from "@/components/GalleryLightbox";
 
 export default function ServicePage({ svc }: { svc: ServiceDef }) {
   const others = SERVICES.filter((s) => s.slug !== svc.slug);
@@ -50,6 +51,9 @@ export default function ServicePage({ svc }: { svc: ServiceDef }) {
         </div>
       </section>
 
+      {/* galeria de projetos reais desta especialidade */}
+      <GalleryLightbox photos={svc.galeria} titulo={svc.titulo} />
+
       {/* outros serviços */}
       <section className="svc-others">
         <div className="wrap">
@@ -60,7 +64,7 @@ export default function ServicePage({ svc }: { svc: ServiceDef }) {
               <Link key={o.slug} className="svc-card" href={`/${o.slug}`}>
                 <div className="thumb">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={o.foto} alt={o.fotoAlt} loading="lazy" />
+                  <img src={o.fotoCard ?? o.foto} alt={o.fotoAlt} loading="lazy" />
                 </div>
                 <div className="txt">
                   <span className="num">{o.num}</span>

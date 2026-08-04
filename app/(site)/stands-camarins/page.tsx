@@ -3,7 +3,7 @@ import ServicePage from "@/components/ServicePage";
 import { SERVICES } from "@/lib/services";
 
 export const metadata: Metadata = {
-  title: "Camarins & Projetos Especiais",
+  title: "Camarins e Quiosques",
   description: "Camarins para shows, quiosques e cenografia — estruturas confortáveis montadas no cronograma do evento.",
 };
 

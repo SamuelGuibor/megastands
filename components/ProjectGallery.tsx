@@ -86,7 +86,7 @@ export default function ProjectGallery({ projects }: { projects: ProjectWithImag
             )}
             <span className="cap">
               <b>{p.title}</b>
-              <span>{[p.tipo, p.local].filter(Boolean).join(" · ")}</span>
+              {/* <span>{[p.tipo, p.local].filter(Boolean).join(" · ")}</span> */}
             </span>
           </button>
         ))}

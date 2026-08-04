@@ -79,11 +79,9 @@ export default function Footer() {
           <div className="foot-col">
             <h4>Endereço</h4>
             <p>
-              Av. República Argentina, 452
+              Rua Nestor Pereira Habkost, 84
               <br />
-              4º andar, SL403 — Água Verde
-              <br />
-              Curitiba/PR · CEP 80240-210
+              Barigui — Araucária/PR · CEP 83707-680
             </p>
           </div>
         </div>

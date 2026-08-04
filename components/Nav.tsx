@@ -8,7 +8,7 @@ const LINKS = [
   { href: "/stands-construidos", label: "Construídos" },
   { href: "/stand-de-octanorm", label: "Octanorm" },
   { href: "/stands-mistos", label: "Mistos" },
-  { href: "/stands-camarins", label: "Camarins" },
+  { href: "/stands-camarins", label: "Camarins e quiosques" },
   { href: "/quem-somos", label: "Quem somos" },
   { href: "/#contato", label: "Contato" },
 ];

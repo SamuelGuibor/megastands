@@ -129,7 +129,7 @@ nav.mainnav { display: flex; align-items: center; justify-content: space-between
 /* ===== hero ===== */
 .hero { border-top: none; padding: 0; overflow: hidden; background: var(--bg2); }
 .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; min-height: 540px; align-items: center; gap: 40px; }
-.hero-copy { padding: clamp(40px, 7vw, 72px) 0; }
+.hero-copy { padding: clamp(5px, 7vw, 19px) 0; }
 .hero h1 { font-size: clamp(36px, 6.2vw, 72px); margin: 16px 0 20px; max-width: 15ch; }
 .hero h1 em { color: var(--accent); font-style: normal; }
 .hero-copy > p { max-width: 50ch; color: var(--ink-dim); font-size: 17px; margin: 0 0 30px; }
@@ -187,7 +187,7 @@ nav.mainnav { display: flex; align-items: center; justify-content: space-between
 }
 
 /* ===== portfólio — carrossel horizontal ===== */
-.rail-wrap { position: relative; margin-top: 40px; }
+.rail-wrap { position: relative; margin-top: 40px;}
 .portfolio {
   display: flex;
   gap: 16px;
@@ -236,7 +236,7 @@ nav.mainnav { display: flex; align-items: center; justify-content: space-between
 @media (max-width: 900px) {
   .rail-hint { display: block; }
   /* no celular a prateleira sangra até a borda da tela, como em apps de streaming */
-  .rail-wrap { --rail-bleed: 20px; }
+  .rail-wrap { --rail-bleed: 20px; margin-left: 19px;}
 }
 
 .ph {
@@ -687,4 +687,105 @@ footer.site-footer { border-top: 1px solid var(--line); background: var(--bg2); 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .dash-toolbar .dot { animation: none; }
+}
+
+/* ===== Galeria das páginas de serviço + lightbox ===== */
+.gal { border-top: 1px solid var(--line); }
+.gal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 26px;
+}
+.gal-item {
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--panel);
+  cursor: zoom-in;
+  aspect-ratio: 4 / 3;
+}
+.gal-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gal-item:hover img { transform: scale(1.05); }
+.gal-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .gal-item img { transition: transform 0.35s ease; }
+}
+@media (max-width: 860px) {
+  .gal-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+}
+
+/* lightbox: tela cheia, fundo quase preto, foto centralizada */
+.gal-lb {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(8, 8, 10, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(10px, 3vw, 40px);
+}
+.gal-lb > img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+}
+.gal-lb button {
+  position: absolute;
+  border: 1px solid var(--line);
+  background: rgba(20, 20, 23, 0.85);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.gal-lb button:hover { background: var(--accent); color: var(--accent-ink); }
+.gal-close {
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  font-size: 26px;
+  line-height: 1;
+}
+.gal-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  font-size: 30px;
+  line-height: 1;
+}
+.gal-prev { left: 12px; }
+.gal-next { right: 12px; }
+.gal-count {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+  background: rgba(20, 20, 23, 0.85);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 14px;
+}
+/* No celular as setas encolhem e descem pros cantos, longe do dedo que desliza */
+@media (max-width: 640px) {
+  .gal-nav { width: 42px; height: 42px; top: auto; bottom: 54px; transform: none; }
+  .gal-prev { left: 18px; }
+  .gal-next { right: 18px; }
 }

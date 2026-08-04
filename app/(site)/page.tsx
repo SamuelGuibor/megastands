@@ -34,7 +34,7 @@ export default async function Home() {
             </div>
             <div className="hero-photo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/fotos/foto2.jpg" alt="Stand montado pela Mega Stands" />
+              <img src="/fotos/galeria/construidos-bierbaum-1.jpg" alt="Stand montado pela Mega Stands" />
             </div>
           </div>
         </div>
@@ -57,14 +57,14 @@ export default async function Home() {
       <section id="servicos">
         <div className="wrap">
           <span className="eyebrow">Serviços</span>
-          <h2 className="display">O stand certo para o seu evento</h2>
+          <h2 className="display">O stand certo para a sua marca</h2>
           <p className="sec-sub">{TEXTS.services_sub}</p>
           <div className="svc-cards">
             {SERVICES.map((s) => (
               <Link key={s.slug} className="svc-card" href={`/${s.slug}`}>
                 <div className="thumb">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={s.foto} alt={s.fotoAlt} loading="lazy" />
+                  <img src={s.fotoCard ?? s.foto} alt={s.fotoAlt} loading="lazy" />
                 </div>
                 <div className="txt">
                   <span className="num">{s.num}</span>
@@ -81,7 +81,7 @@ export default async function Home() {
       <section id="projetos" style={{ background: "var(--bg2)" }}>
         <div className="wrap">
           <span className="eyebrow">Destaques</span>
-          <h2 className="display">Projetos já feitos</h2>
+          <h2 className="display">Projetos já Realizados</h2>
           <p className="sec-sub">{TEXTS.portfolio_sub}</p>
           <ProjectGallery projects={projects} />
         </div>
@@ -97,14 +97,18 @@ export default async function Home() {
             <div>
               <div className="c-item">
                 <b>Comercial</b>Eduardo — +55 (41) 99590-0113
-              </div>
-              <div className="c-item">
-                <b>E-mail</b>comercial@megastandscuritiba.com.br
-              </div>
-              <div className="c-item">
-                <b>Endereço</b>Av. República Argentina, 452 · 4º andar, SL403
+                comercial@megastandscuritiba.com.br
                 <br />
-                Água Verde — Curitiba/PR · CEP 80240-210
+              </div>
+              <div className="c-item">
+                Alexia — +55 (41) 99677-0109
+                comercial1@megastandscuritiba.com.br
+                <br />
+              </div>
+              <div className="c-item">
+                <b>Endereço</b>Rua Nestor Pereira Habkost, 84
+                <br />
+                Barigui — Araucária/PR · CEP 83707-680
               </div>
             </div>
           </div>

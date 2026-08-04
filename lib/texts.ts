@@ -1,12 +1,12 @@
 // Textos fixos do site (a edição pelo painel é só do portfólio)
 export const TEXTS = {
   hero_eyebrow: "Stands para feiras, eventos e congressos · desde 2006",
-  hero_title_a: "Sua marca em pé,",
-  hero_title_b: "do projeto à montagem",
+  hero_title_a: "Há 20 anos, ajudando a destacar",
+  hero_title_b: "a sua marca em feiras e eventos",
   hero_sub:
     "Projetamos e construímos stands sob medida — construídos, octanorm, mistos e camarins. Mais de 235 mil m² montados em feiras, congressos e shows.",
-  services_sub: "Quatro especialidades, cada uma com página própria explicando materiais, benefícios e fotos.",
-  portfolio_sub: "Toque em um projeto para ver as fotos, onde foi, o que foi feito e em quanto tempo.",
+  services_sub: "Quatro tipos de montagem, uma solução sob medida para o seu projeto. Conheça mais sobre cada uma clicando abaixo:",
+  portfolio_sub: "Toque em um projeto para ver fotos, feira e tempo de execução.",
   contact_sub:
     "Preencha o formulário ou chame no WhatsApp — o comercial responde no mesmo dia com caminhos e estimativa.",
   quem_somos: `A Mega Stands Curitiba nasceu em 2006 com uma missão simples: colocar marcas de pé nas maiores feiras e eventos do Brasil. De lá para cá foram mais de 5.000 projetos desenvolvidos, mais de 1.000 eventos realizados e 235.055 m² construídos.

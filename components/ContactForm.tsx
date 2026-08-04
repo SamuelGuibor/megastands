@@ -78,7 +78,7 @@ export default function ContactForm() {
           <input id="ct-fair" name="fair" maxLength={160} />
         </div>
         <div className="field">
-          <label htmlFor="ct-size">Qual metragem é a do estande?</label>
+          <label htmlFor="ct-size">Qual é a metragem  do estande?</label>
           <input id="ct-size" name="size" maxLength={60} placeholder="ex.: 6x4 m — 24 m²" />
         </div>
       </div>
