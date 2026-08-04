@@ -789,3 +789,7 @@ footer.site-footer { border-top: 1px solid var(--line); background: var(--bg2); 
   .gal-prev { left: 18px; }
   .gal-next { right: 18px; }
 }
+
+/* ===== admin: galerias das especialidades ===== */
+.gal-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.gal-tabs .mini-btn.active { border-color: var(--accent); color: var(--accent-ink); background: var(--accent); }

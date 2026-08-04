@@ -1,9 +1,27 @@
 import Link from "next/link";
+import { prisma } from "@/lib/db";
 import { SERVICES, type ServiceDef } from "@/lib/services";
-import GalleryLightbox from "@/components/GalleryLightbox";
+import GalleryLightbox, { type GalleryPhoto } from "@/components/GalleryLightbox";
 
-export default function ServicePage({ svc }: { svc: ServiceDef }) {
+export default async function ServicePage({ svc }: { svc: ServiceDef }) {
   const others = SERVICES.filter((s) => s.slug !== svc.slug);
+
+  // Galeria: as fotos gerenciadas pelo painel (banco) mandam; o array estático
+  // de services.ts fica como fallback enquanto a categoria não tem upload.
+  const dbPhotos = await prisma.servicePhoto
+    .findMany({
+      where: { category: svc.slug },
+      orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
+      select: { id: true, alt: true },
+    })
+    .catch(() => []);
+  const galeria: GalleryPhoto[] = dbPhotos.length
+    ? dbPhotos.map((p) => ({
+        src: `/api/service-photos/${p.id}`,
+        thumb: `/api/service-photos/${p.id}?size=thumb`,
+        alt: p.alt || svc.fotoAlt,
+      }))
+    : svc.galeria;
   return (
     <>
       {/* abertura: título, texto e foto grande */}
@@ -52,7 +70,7 @@ export default function ServicePage({ svc }: { svc: ServiceDef }) {
       </section>
 
       {/* galeria de projetos reais desta especialidade */}
-      <GalleryLightbox photos={svc.galeria} titulo={svc.titulo} />
+      <GalleryLightbox photos={galeria} titulo={svc.titulo} />
 
       {/* outros serviços */}
       <section className="svc-others">

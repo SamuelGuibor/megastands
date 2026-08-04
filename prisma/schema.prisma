@@ -39,6 +39,23 @@ model Project {
   createdAt DateTime     @default(now())
 }
 
+// Fotos das galerias das páginas de especialidade (construídos, octanorm,
+// mistos, camarins) — a equipe adiciona/exclui pelo painel. Guardamos as duas
+// resoluções prontas: `full` para o lightbox (~1600px) e `thumb` para o grid
+// (~640px), ambas webp geradas no upload.
+model ServicePhoto {
+  id        Int      @id @default(autoincrement())
+  // slug da especialidade: stands-construidos | stand-de-octanorm | stands-mistos | stands-camarins
+  category  String
+  alt       String   @default("")
+  sortOrder Int      @default(0)
+  full      Bytes
+  thumb     Bytes
+  createdAt DateTime @default(now())
+
+  @@index([category, sortOrder])
+}
+
 // Clientes que preencheram o formulário de contato
 model Lead {
   id        Int      @id @default(autoincrement())

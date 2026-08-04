@@ -7,6 +7,7 @@ import LogoutButton from "@/components/LogoutButton";
 const LINKS = [
   { href: "/admin/dashboard", label: "Contatos" },
   { href: "/admin/portfolio", label: "Portfólio" },
+  { href: "/admin/galerias", label: "Galerias" },
   { href: "/admin/equipe", label: "Equipe" },
 ];
 

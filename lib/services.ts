@@ -77,8 +77,8 @@ export const SERVICES: ServiceDef[] = [
     titulo: "Stands mistos",
     lead: "Frequentemente usados em feiras comerciais, eventos e exposições para destacar a visão de futuro de uma marca. A base modular Octanorm garante agilidade e custo; a marcenaria entra exatamente onde a marca precisa brilhar.",
     cardDesc: "Octanorm + marcenaria nos pontos de destaque",
-    foto: "/fotos/galeria/mistos-bacarin.jpg",
-    fotoCard: "/fotos/galeria/thumbs/mistos-bacarin.jpg",
+    foto: "/fotos/galeria/mistos-beltex.jpg",
+    fotoCard: "/fotos/galeria/thumbs/mistos-beltex.jpg",
     fotoAlt: "Stand misto octanorm + marcenaria",
     feats: [
       { t: "O melhor dos dois mundos", d: "modular + sob medida no mesmo stand" },
