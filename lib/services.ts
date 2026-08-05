@@ -35,7 +35,7 @@ export const SERVICES: ServiceDef[] = [
     feats: [
       { t: "Liberdade total de forma", d: "estrutura cenográfica feita do zero para o seu projeto" },
       { t: "Feiras, eventos e cenografia", d: "inclusive projetos para grandes shows" },
-      { t: "Projeto 3D aprovado antes", d: "você vê o stand pronto em imagens realistas" },
+      { t: "Projeto 3D aprovado antes", d: "É possivel ver o stand pronto em imagens realistas" },
       { t: "Fabricação própria", d: "controle de prazo e acabamento" },
     ],
     aside: "Para orçar, basta informar: dimensões do stand, elementos necessários (mesas, salas de reunião, depósito), tipo de stand e verba disponível.",
@@ -58,7 +58,8 @@ export const SERVICES: ServiceDef[] = [
     titulo: "Stands de octanorm",
     lead: "Criado em 1969, o sistema Octanorm revolucionou a indústria de eventos. Perfis de alumínio de 8 lados, travessas, vigas e painéis para projetos leves, rápidos e de fácil montagem — em áreas internas ou externas.",
     cardDesc: "Sistema modular de alumínio, montagem rápida",
-    foto: "/fotos/foto1.jpg",
+    foto: "/fotos/111.jpeg",
+    fotoCard: "/fotos/111.jpeg",
     fotoAlt: "Stand octanorm em feira",
     feats: [
       { t: "Montagem rápida e simples", d: "estrutura pronta em horas" },
